@@ -14,6 +14,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: unzip -q UltimateMobileNet8.zip -d buildsrc
+      - run: |
+          sed -i 's/new GUIStyle(GUI.skin.label)/new GUIStyle()/g; s/new GUIStyle(labelStyle)/new GUIStyle()/g' buildsrc/UltimateMobile/src/Menu.cs
+          sed -i '/buttonStyle=new GUIStyle()/a\        buttonStyle.normal.textColor=Color.white;' buildsrc/UltimateMobile/src/Menu.cs
       - run: dotnet build buildsrc/UltimateMobile/UltimateMobile.csproj -c Release -o out
       - uses: actions/upload-artifact@v4
         with:
