@@ -1,0 +1,22 @@
+name: Build UltimateMobile
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: unzip -q UltimateMobileNet8.zip -d buildsrc
+      - run: dotnet build buildsrc/UltimateMobile/UltimateMobile.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UltimateMobile-DLL
+          path: out/UltimateMobile.dll
+          if-no-files-found: error
